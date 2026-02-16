@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CJM студента курса «Как делать продукт»</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --gold: #9B7A2D;
+    --gold-dark: #7A5F1E;
+    --gold-light: #C9A84C;
+    --gold-border: #D4C098;
+    --gold-bg: #FAF6ED;
+    --cyan: #5CE0D8;
+    --cyan-light: #E0FAF8;
+    --cyan-mid: #7DD8E8;
+    --green: #7DD8A0;
+    --green-light: #E6F7F0;
+    --green-dark: #1A9E6F;
+    --tan: #D4B896;
+    --tan-light: #F5EDDF;
+    --red-light: #FFE6E6;
+    --red: #E05050;
+    --gray-100: #F8F7F5;
+    --gray-200: #EDEBE7;
+    --gray-300: #D4D1CC;
+    --gray-500: #8A8780;
+    --gray-700: #4A4845;
+    --gray-900: #1A1917;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-pill: 100px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--gray-900);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 56px 48px 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .header-icon {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    border: 2.5px solid var(--gold-border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: var(--gold);
+  }
+  .header-text h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .header-text .subtitle {
+    font-size: 1.05rem;
+    color: var(--gray-500);
+    margin-top: 8px;
+    line-height: 1.5;
+    max-width: 700px;
+  }
+  .header-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .header-tag {
+    display: inline-block;
+    padding: 5px 16px;
+    border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gold);
+    background: transparent;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── Key Numbers ── */
+  .key-numbers {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 0 0 56px;
+  }
+  .key-number {
+    flex: 1;
+    min-width: 140px;
+    padding: 24px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    text-align: center;
+  }
+  .key-number .num {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--gold);
+  }
+  .key-number .label {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+
+  /* ── Emotion Curve ── */
+  .emotion-section {
+    padding: 0 0 56px;
+  }
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--gold-border);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: var(--gold);
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.25;
+  }
+  .section-hint {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    margin-top: 4px;
+  }
+  .curve-wrapper {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px 16px;
+    background: var(--bg);
+  }
+  .curve-svg {
+    display: block;
+    width: 100%;
+    min-width: 800px;
+    height: auto;
+  }
+
+  /* ── Timeline ── */
+  .timeline-section {
+    padding: 0 0 40px;
+  }
+
+  /* Horizontal flow line */
+  .flow-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 24px 0 40px;
+    margin-bottom: 0;
+  }
+  .flow-line::before {
+    content: '';
+    position: absolute;
+    top: 46px;
+    left: 40px;
+    right: 40px;
+    height: 2px;
+    background: var(--gray-300);
+  }
+  .flow-line::after {
+    content: '';
+    position: absolute;
+    top: 42px;
+    right: 32px;
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid var(--gray-500);
+    border-top: 2px solid var(--gray-500);
+    transform: rotate(45deg);
+  }
+  .flow-dot {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    flex: 1;
+  }
+  .flow-dot-circle {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: white;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--gray-300);
+  }
+  .flow-dot-circle.dot-1 { background: var(--red); box-shadow: 0 0 0 2px var(--red); }
+  .flow-dot-circle.dot-2 { background: var(--tan); box-shadow: 0 0 0 2px var(--tan); }
+  .flow-dot-circle.dot-3 { background: var(--gold-light); box-shadow: 0 0 0 2px var(--gold-light); }
+  .flow-dot-circle.dot-4 { background: var(--cyan-mid); box-shadow: 0 0 0 2px var(--cyan-mid); }
+  .flow-dot-circle.dot-5 { background: var(--cyan); box-shadow: 0 0 0 2px var(--cyan); }
+  .flow-dot-circle.dot-6 { background: var(--green-dark); box-shadow: 0 0 0 2px var(--green-dark); }
+  .flow-dot-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gray-700);
+    white-space: nowrap;
+  }
+
+  /* ── Stage row: CJM left + Ideas right ── */
+  .stage-row {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 20px;
+    margin-bottom: 48px;
+    align-items: start;
+  }
+
+  /* Stage cards (left) */
+  .stage {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .stage-head {
+    padding: 28px 32px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .stage-num {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: white;
+  }
+  .stage-num.s1 { background: var(--red); }
+  .stage-num.s2 { background: var(--tan); }
+  .stage-num.s3 { background: var(--gold-light); }
+  .stage-num.s4 { background: var(--cyan-mid); }
+  .stage-num.s5 { background: var(--cyan); }
+  .stage-num.s6 { background: var(--green-dark); }
+  .stage-head-text h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1.3;
+  }
+  .stage-head-text .stage-desc {
+    font-size: 0.92rem;
+    color: var(--gray-500);
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  .stage-tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stage-body {
+    padding: 28px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .card-block {
+    padding: 20px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+  }
+  .card-block.full-width {
+    grid-column: 1 / -1;
+  }
+  .card-block-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gray-500);
+    margin-bottom: 10px;
+  }
+  .card-block-content {
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+  }
+  .card-block-content ul {
+    padding-left: 16px;
+  }
+  .card-block-content ul li {
+    margin-bottom: 5px;
+  }
+  .card-block-content ul li strong {
+    color: var(--gray-900);
+  }
+
+  /* ── Ideas panel (right sidebar) ── */
+  .ideas-panel {
+    border: 2px solid var(--gold-border);
+    border-radius: var(--radius);
+    background: var(--gold-bg);
+    padding: 24px;
+    position: sticky;
+    top: 24px;
+  }
+  .ideas-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ideas-panel-icon {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--gold-border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    background: var(--bg);
+  }
+  .ideas-panel-title {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .idea-item {
+    padding: 14px;
+    background: var(--bg);
+    border: 1.5px solid var(--gold-border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    color: var(--gray-700);
+    line-height: 1.5;
+  }
+  .idea-item:last-child {
+    margin-bottom: 0;
+  }
+  .idea-item strong {
+    color: var(--gold-dark);
+    font-weight: 700;
+  }
+  .idea-item .idea-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .idea-tag.tag-company { background: var(--tan-light); color: var(--gold-dark); border: 1px solid var(--gold-border); }
+  .idea-tag.tag-student { background: var(--cyan-light); color: #2A9A92; border: 1px solid #B0E8E4; }
+  .idea-tag.tag-alumni { background: var(--green-light); color: var(--green-dark); border: 1px solid #B5E8D0; }
+  .idea-tag.tag-aura { background: #F0E8FF; color: #6B4DB5; border: 1px solid #D4C8F0; }
+  .idea-item.idea-question {
+    border-style: dashed;
+    opacity: 0.8;
+  }
+  .idea-question-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  /* Emotion badges */
+  .emo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .emo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    border: 1.5px solid;
+  }
+  .emo-neg { background: var(--red-light); border-color: #F0C0C0; color: #C04040; }
+  .emo-mix { background: var(--tan-light); border-color: var(--gold-border); color: var(--gold-dark); }
+  .emo-pos { background: var(--green-light); border-color: #B5E8D0; color: var(--green-dark); }
+  .emo-wow { background: var(--cyan-light); border-color: #B0E8E4; color: #2A9A92; }
+
+  /* Mechanics tags */
+  .mech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mech-tag {
+    background: var(--cyan-light);
+    border: 1.5px solid #B0E8E4;
+    border-radius: var(--radius-pill);
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #2A9A92;
+  }
+
+  /* Contrast block */
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: 1fr 40px 1fr;
+    gap: 0;
+    align-items: stretch;
+  }
+  .contrast-side {
+    padding: 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    line-height: 1.55;
+  }
+  .contrast-before {
+    background: var(--red-light);
+    border: 1.5px solid #F0C0C0;
+  }
+  .contrast-after {
+    background: var(--green-light);
+    border: 1.5px solid #B5E8D0;
+  }
+  .contrast-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-500);
+    font-size: 1.2rem;
+  }
+  .contrast-label {
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .contrast-before .contrast-label { color: #C04040; }
+  .contrast-after .contrast-label { color: var(--green-dark); }
+
+  /* Quote */
+  .quote-card {
+    grid-column: 1 / -1;
+    background: var(--gray-100);
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--gray-700);
+    line-height: 1.6;
+    position: relative;
+  }
+  .quote-card::before {
+    content: '«';
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-size: 2.4rem;
+    color: var(--gold-border);
+    font-style: normal;
+    line-height: 1;
+  }
+  .quote-card .q-text {
+    padding-left: 20px;
+  }
+  .quote-card .q-src {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--gold);
+    margin-top: 10px;
+    padding-left: 20px;
+  }
+
+  /* ── Cases Section ── */
+  .cases-section {
+    padding: 0 0 56px;
+  }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .case-card {
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .case-card:hover {
+    border-color: var(--gold-border);
+  }
+  .case-company {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .case-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+  .case-result {
+    display: inline-block;
+    background: var(--green-light);
+    border: 1.5px solid #B5E8D0;
+    color: var(--green-dark);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .case-card p {
+    font-size: 0.85rem;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    padding: 40px 48px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 16px;
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  .footer-url {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: 0.02em;
+  }
+  .footer-brand {
+    background: var(--cyan-light);
+    border: 1.5px solid #B0E8E4;
+    border-radius: var(--radius-sm);
+    padding: 6px 16px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--gray-900);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1100px) {
+    .stage-row {
+      grid-template-columns: 1fr;
+    }
+    .ideas-panel {
+      position: static;
+    }
+  }
+  @media (max-width: 900px) {
+    .header { padding: 32px 24px 24px; flex-direction: column; }
+    .container { padding: 0 24px; }
+    .stage-body { grid-template-columns: 1fr; }
+    .stage-head { padding: 20px 20px 16px; }
+    .stage-body { padding: 20px; }
+    .flow-line { display: none; }
+    .cases-grid { grid-template-columns: 1fr; }
+    .contrast-grid { grid-template-columns: 1fr; gap: 8px; }
+    .contrast-arrow { transform: rotate(90deg); }
+    .footer { padding: 32px 24px; }
+    .key-numbers { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<div class="header">
+  <div class="header-icon">⌘</div>
+  <div class="header-text">
+    <h1>Путь студента курса<br>«Как делать продукт»</h1>
+    <p class="subtitle">От бизнес-проблемы до измеримого результата — как выпускники курса Вани Замесина применяют методологию Advanced JTBD и трансформируют свои продукты</p>
+    <div class="header-tags">
+      <span class="header-tag">Customer Journey Map</span>
+      <span class="header-tag">Advanced JTBD</span>
+      <span class="header-tag">10 кейсов выпускников</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════════ KEY NUMBERS ═══════════ -->
+  <div class="key-numbers">
+    <div class="key-number">
+      <div class="num">10</div>
+      <div class="label">кейсов выпускников</div>
+    </div>
+    <div class="key-number">
+      <div class="num">6</div>
+      <div class="label">этапов пути</div>
+    </div>
+    <div class="key-number">
+      <div class="num">80+</div>
+      <div class="label">механик AJTBD</div>
+    </div>
+    <div class="key-number">
+      <div class="num">5–26</div>
+      <div class="label">интервью на практике</div>
+    </div>
+    <div class="key-number">
+      <div class="num">до x13</div>
+      <div class="label">рост выручки</div>
+    </div>
+  </div>
+
+  <!-- ═══════════ EMOTION CURVE ═══════════ -->
+  <div class="emotion-section">
+    <div class="section-header">
+      <div class="section-icon">📈</div>
+      <div>
+        <div class="section-title">Эмоциональная кривая студента</div>
+        <div class="section-hint">Как меняются эмоции на каждом этапе пути — от фрустрации к гордости</div>
+      </div>
+    </div>
+    <div class="curve-wrapper">
+      <svg class="curve-svg" viewBox="0 0 1100 260" xmlns="http://www.w3.org/2000/svg">
+        <line x1="80" y1="50" x2="1060" y2="50" stroke="#EDEBE7" stroke-width="1" stroke-dasharray="6,4"/>
+        <line x1="80" y1="130" x2="1060" y2="130" stroke="#EDEBE7" stroke-width="1" stroke-dasharray="6,4"/>
+        <line x1="80" y1="210" x2="1060" y2="210" stroke="#EDEBE7" stroke-width="1" stroke-dasharray="6,4"/>
+        <text x="12" y="55" fill="#8a8780" font-size="11" font-family="sans-serif">Гордость</text>
+        <text x="20" y="135" fill="#8a8780" font-size="11" font-family="sans-serif">Нейтрально</text>
+        <text x="6" y="215" fill="#8a8780" font-size="11" font-family="sans-serif">Фрустрация</text>
+        <path d="M 110 195 C 180 200, 220 175, 275 165 C 330 155, 370 140, 440 135 C 510 130, 540 100, 600 85 C 660 70, 680 55, 765 55 C 850 55, 880 42, 930 38 C 980 34, 1010 28, 1040 25"
+          fill="none" stroke="url(#curveGrad)" stroke-width="3.5" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="curveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#E05050"/>
+            <stop offset="25%" stop-color="#D4B896"/>
+            <stop offset="50%" stop-color="#C9A84C"/>
+            <stop offset="75%" stop-color="#7DD8E8"/>
+            <stop offset="100%" stop-color="#1A9E6F"/>
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="195" r="10" fill="#E05050" stroke="white" stroke-width="3"/>
+        <circle cx="275" cy="165" r="10" fill="#D4B896" stroke="white" stroke-width="3"/>
+        <circle cx="440" cy="135" r="10" fill="#C9A84C" stroke="white" stroke-width="3"/>
+        <circle cx="600" cy="85" r="10" fill="#7DD8E8" stroke="white" stroke-width="3"/>
+        <circle cx="765" cy="55" r="10" fill="#5CE0D8" stroke="white" stroke-width="3"/>
+        <circle cx="930" cy="38" r="10" fill="#1A9E6F" stroke="white" stroke-width="3"/>
+        <text x="110" y="235" fill="#E05050" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">1. Проблема</text>
+        <text x="275" y="235" fill="#D4B896" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">2. Покупка</text>
+        <text x="440" y="235" fill="#C9A84C" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">3. Обучение</text>
+        <text x="600" y="235" fill="#7DD8E8" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">4. Кастдевы</text>
+        <text x="765" y="235" fill="#5CE0D8" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">5. Внедрение</text>
+        <text x="930" y="235" fill="#1A9E6F" font-size="11" font-weight="700" text-anchor="middle" font-family="sans-serif">6. Результат</text>
+        <text x="110" y="183" font-size="18" text-anchor="middle">😰</text>
+        <text x="275" y="153" font-size="18" text-anchor="middle">🤔</text>
+        <text x="440" y="120" font-size="18" text-anchor="middle">📚</text>
+        <text x="600" y="70" font-size="18" text-anchor="middle">💡</text>
+        <text x="765" y="42" font-size="18" text-anchor="middle">🚀</text>
+        <text x="930" y="22" font-size="18" text-anchor="middle">🏆</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ═══════════ TIMELINE ═══════════ -->
+  <div class="timeline-section">
+
+    <div class="section-header">
+      <div class="section-icon">⌘</div>
+      <div>
+        <div class="section-title">6 этапов пути студента</div>
+        <div class="section-hint">От осознания проблемы до бизнес-результата · Справа — идеи, как стимулировать сбор кейсов на каждом этапе</div>
+      </div>
+    </div>
+
+    <!-- Flow line -->
+    <div class="flow-line">
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-1">1</div>
+        <div class="flow-dot-label">Проблема</div>
+      </div>
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-2">2</div>
+        <div class="flow-dot-label">Покупка</div>
+      </div>
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-3">3</div>
+        <div class="flow-dot-label">Обучение</div>
+      </div>
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-4">4</div>
+        <div class="flow-dot-label">Кастдевы</div>
+      </div>
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-5">5</div>
+        <div class="flow-dot-label">Внедрение</div>
+      </div>
+      <div class="flow-dot">
+        <div class="flow-dot-circle dot-6">6</div>
+        <div class="flow-dot-label">Результат</div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 1 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-1">
+        <div class="stage-head">
+          <div class="stage-num s1">1</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 1</span>
+            <h3>Проблема и поиск решения</h3>
+            <p class="stage-desc">Бизнес буксует, старые подходы не работают. Команда делает продукт «на чуйке» и не понимает, почему клиенты покупают или не покупают.</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">Типичные ситуации</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>Фичизм и хаос</strong> — бэклог переполнен, непонятно, что важно, команда пилит фичи «из головы» (Leadl, LegalTech)</li>
+                <li><strong>«Венчурные ставки»</strong> — инвестиции в рекламу и разработку наугад (ЭКОПСИ)</li>
+                <li><strong>Демографическая сегментация</strong> — как ни крути пол, возраст — полезных инсайтов нет (Kotlin)</li>
+                <li><strong>«Едем на чуйке фаундера»</strong> — спринты рухнули, полное отсутствие контроля (Еремеев)</li>
+                <li><strong>6 лет без прибыли</strong> — компания делает то, что просят, а не то, что нужно (LegalTech)</li>
+                <li><strong>Копируем конкурентов</strong> — размываем собственную ценность (Forma+)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">Мысли и эмоции</div>
+            <div class="emo-row">
+              <span class="emo-badge emo-neg">😰 Безнадёга</span>
+              <span class="emo-badge emo-neg">😔 Тревога</span>
+              <span class="emo-badge emo-mix">🤷 «Не понимаю, что происходит»</span>
+              <span class="emo-badge emo-neg">🔥 «Задница горит»</span>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">Контраст: до / после</div>
+            <div class="contrast-grid">
+              <div class="contrast-side contrast-before">
+                <div class="contrast-label">Как было</div>
+                Делаем всё для всех. Фичи из головы. Инвестиции наугад. Не понимаем, почему покупают. Retention 80%, но нет роста.
+              </div>
+              <div class="contrast-arrow">→</div>
+              <div class="contrast-side contrast-after">
+                <div class="contrast-label">Что ищут</div>
+                Методологию, которая покажет, на чём сфокусироваться, кто клиент, зачем ему продукт и как перестать работать «на чуйке».
+              </div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Я был близок к отчаянию. Безнадёга, полное отсутствие контроля. "Всё, трындец. Понятия не имею, что делать. Есть команда, им надо платить зарплату, мы не понимаем, что делать".</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Я чувствовал себя как электровеник. Задница постоянно горит. Что-то делаешь, куча бэклога. Вроде всё нужно, всё важно — но это только ощущение.</div>
+            <span class="q-src">— Артём Родионов, фаундер Leadl</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 1 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-aura">AURA</div>
+          <div><strong>Карта кейсов по индустриям/странам</strong> — показать потенциальным студентам, что в их нише уже есть успешные кейсы. Счётчик «собрано X кейсов из цели Y».</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-aura">AURA</div>
+          <div><strong>Peer review или публичный разбор кейса</strong> на вебинаре — валидация для автора + контент для привлечения новых студентов.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 2 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-2">
+        <div class="stage-head">
+          <div class="stage-num s2">2</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 2</span>
+            <h3>Решение о покупке курса</h3>
+            <p class="stage-desc">Студент узнает о курсе «Как делать продукт» и решает инвестировать в обучение для решения конкретной бизнес-задачи.</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">Точки контакта</div>
+            <div class="card-block-content">
+              <ul>
+                <li>YouTube-видео Вани Замесина про Advanced JTBD</li>
+                <li>Бесплатные разборы кейсов и консультации</li>
+                <li>Рекомендация от ментора, коллеги или фаундера</li>
+                <li>Кейсы выпускников на сайте zamesin.ru</li>
+                <li>Акселераторы, где рассказывали про Big Job и Core Job</li>
+                <li>Личное обращение к топ-продактам за советом</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">Задачи студента на курс</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>Еремеев:</strong> «Понять, как делать продукт. Превратить 350 платящих в 35 тысяч»</li>
+                <li><strong>ЭКОПСИ:</strong> «Понять, почему люди покупают мой продукт»</li>
+                <li><strong>Leadl:</strong> «Качнуть продуктовую экспертизу, научиться приоритизировать гипотезы»</li>
+                <li><strong>LegalTech:</strong> «Выйти на окупаемость после 6 лет убытков»</li>
+                <li><strong>Forma+:</strong> «Понять, для кого создаю ценность и как об этом говорить»</li>
+                <li><strong>Brolin:</strong> «Валидировать идею маркетплейса с продуктовой точки зрения»</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">Мысли и эмоции</div>
+            <div class="emo-row">
+              <span class="emo-badge emo-mix">🤔 Сомнения</span>
+              <span class="emo-badge emo-mix">🤞 Надежда</span>
+              <span class="emo-badge emo-neg">😬 Страх инвестиции</span>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Ваня Замесин отозвался первый, познакомил с Глебом Кудрявцевым, Глеб бесплатно проконсультировал. Весь мир продактов решил мне помочь. Тогда же я решил пойти к Ване на курс, чтобы понять, как делать продукт.</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 2 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-company">Для компаний</div>
+          <div><strong>Скидка на следующий поток за кейс</strong> — договорённость на старте: компания получает скидку, если сотрудники-выпускники предоставят кейс. Мотивация сверху.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-company">Для компаний</div>
+          <div><strong>Отработка NDA</strong> — делаем для компании внутренний кейс (для отчётов, презентаций руководству), а они разрешают внешнюю публикацию в обезличенном виде.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Сертификат «защитил кейс»</strong> — уровнем выше, чем «слушатель» или «провёл интервью». Кейс = часть выпускной работы.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Больше упоминать авторов кейсов</strong> на лендинге и в промо — чтобы у потенциальных студентов возникало «хочу так же».</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 3 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-3">
+        <div class="stage-head">
+          <div class="stage-num s3">3</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 3</span>
+            <h3>Обучение: теория AJTBD</h3>
+            <p class="stage-desc">Студент погружается в методологию — изучает работы, графы, сегменты, 80+ механик и стратегий создания ценности. Поначалу — стресс, потом — пазл начинает складываться.</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">Что изучают</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>Big Job</strong> — зачем клиенту нужен продукт на высоком уровне</li>
+                <li><strong>Core Job</strong> — конкретная работа, на которую нанимают продукт</li>
+                <li><strong>Граф работ</strong> — иерархия работ от Big Job до Micro Jobs</li>
+                <li><strong>Сегментация по задачам</strong> — не по демографии, а по работам</li>
+                <li><strong>80+ механик и стратегий</strong> создания ценности</li>
+                <li><strong>Критические цепочки</strong> — последовательности работ для Big Job</li>
+                <li><strong>ABCD-сегментация</strong> — фокус на прибыльных клиентах</li>
+                <li><strong>Aha-моменты</strong> — как привести клиента к осознанию ценности</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">Формат обучения</div>
+            <div class="card-block-content">
+              <ul>
+                <li>Воркшопы с теорией и разборами</li>
+                <li>Практические задания на своём продукте</li>
+                <li>Скрипты интервью для кастдевов</li>
+                <li>Команды — помощь от одногруппников</li>
+                <li>Разборы кейсов с Ваней</li>
+              </ul>
+            </div>
+            <div style="margin-top: 16px;">
+              <div class="card-block-label">Мысли и эмоции</div>
+              <div class="emo-row">
+                <span class="emo-badge emo-mix">🧠 Когнитивная нагрузка</span>
+                <span class="emo-badge emo-neg">😵 «Никогда не разберусь»</span>
+                <span class="emo-badge emo-mix">🤨 Скепсис</span>
+                <span class="emo-badge emo-wow">✨ «Это магия!»</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">Ключевые механики AJTBD</div>
+            <div class="mech-list">
+              <span class="mech-tag">Сфокусировать продукт на сегментах</span>
+              <span class="mech-tag">Коммуницировать через работы</span>
+              <span class="mech-tag">Выбрать привлекательный сегмент</span>
+              <span class="mech-tag">Активирующее знание</span>
+              <span class="mech-tag">Дать прожить aha-момент</span>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Первые пару занятий думал, что никогда в жизни в этом не разберусь. Когда увидел граф работ, подумал: это точно не для моего ума. Но когда понял, что я смогу сделать, я упоролся.</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Для меня это были какие-то цыганские фокусы. Ваня говорит: берёшь это, добавляешь сюда вот это — и у тебя получился креатив. Я такой: ничего себе, реально получился креатив! Выглядело как магия.</div>
+            <span class="q-src">— Артём Родионов, фаундер Leadl</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 3 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Зафиксировать «точку А»</strong> — простая форма с 10 вопросами на старте. Студент фиксирует свою проблему → это начало будущего кейса.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Группа работает над продуктом</strong> — оунер продукта доплачивает, готовый кейс даёт бонус/скидку при доплате.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Больше упоминать авторов кейсов</strong> в течение курса — чтобы у новых студентов возникало желание «хочу так же».</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 4 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-4">
+        <div class="stage-head">
+          <div class="stage-num s4">4</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 4</span>
+            <h3>Исследование: кастдевы и «Момент переворота»</h3>
+            <p class="stage-desc">Студент проводит 5–26 глубинных интервью по методологии AJTBD — и обнаруживает, что команда заблуждалась о своих клиентах. Жизнь делится на «до» и «после».</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">Действия студента</div>
+            <div class="card-block-content">
+              <ul>
+                <li>Проводит 5–26 глубинных интервью с клиентами А и B-сегментов</li>
+                <li>Использует скрипты из курса, адаптирует под свою аудиторию</li>
+                <li>Транскрибирует, раскладывает по методологии, строит граф работ</li>
+                <li>Ищет паттерны: после 6-7 интервью начинают повторяться инсайты</li>
+                <li>Строит сегментацию по задачам, а не по демографии</li>
+                <li>Выявляет скрытые работы, о которых компания не знала</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">Мысли и эмоции</div>
+            <div class="emo-row">
+              <span class="emo-badge emo-wow">💡 Озарение</span>
+              <span class="emo-badge emo-pos">🔥 Драйв</span>
+              <span class="emo-badge emo-wow">🤯 «Я офигел, насколько не понимал аудиторию»</span>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">💡 Моменты переворота из кейсов</div>
+            <div class="card-block-content" style="font-size: 0.85rem;">
+              <strong>Kotlin:</strong> думали — «ускорение релизов» → оказалось — «снижение ошибок в бизнес-логике»<br>
+              <strong>Neginski:</strong> думали — «инвестиции» → оказалось — «припарковать капитал и запасной аэродром»<br>
+              <strong>PLEADA:</strong> думали — «все покупают одинаково» → оказалось — 4 Big Jobs, 30% лидов дают 67,5% выручки<br>
+              <strong>Еремеев:</strong> думали — «мастерам нужна CRM» → оказалось — главная ценность — причастность и статус<br>
+              <strong>ЭКОПСИ:</strong> думали — «покупают аналитику» → оказалось — «хотят заработать, получить повышение, защитить позицию»<br>
+              <strong>Leadl:</strong> пользователи не знали о главной фиче (уведомления в Telegram), мониторили вручную<br>
+              <strong>LegalTech:</strong> думали — «к большим клиентам не подойдёшь» → оказалось — они менее автоматизированы<br>
+              <strong>Forma+:</strong> думали — аудитория 25+ в кризисе → оказалось — 35+ (много 50+), регулярно следят за собой<br>
+              <strong>Brolin:</strong> три месяца, 20+ интервью → маркетплейс не взлетит, пивот на дизайн-агентство
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Я офигел, насколько не понимал свою аудиторию. Попадать на чуйке и понимать аудиторию — сильно разные вещи. Мы всего 26 человек проинтервьюировали, и уже столько всего, на год вперёд работы!</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Три месяца, 20+ интервью, все три протестированные гипотезы не подтвердились. Слава богу, мы это поняли до запуска. Иначе бы пытались запустить рекламу, привлечь трафик, парились, почему пользователи не регистрируются.</div>
+            <span class="q-src">— Андрей Бролин, product-manager дрон-шоу агентства</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Главный инсайт от AJTBD — сам формат, когда я узнаю у человека что-то, и оно по шаблону ложится в донесение ценности. Даже придумывать не надо, всё уже клиенты за тебя сказали.</div>
+            <span class="q-src">— Тимур Абдужалилов, CPO LegalTech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 4 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Куратор для международников</strong> — сопровождает студентов-«международников», помогая дойти до кейса.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-aura">AURA</div>
+          <div><strong>Форма-драфт кейса</strong> — простой шаблон с 10 вопросами, прогресс-бар заполнения. Результат: драфт кейса + уточняющие вопросы + топ-10 рекомендаций.</div>
+        </div>
+        <div class="idea-item idea-question">
+          <div class="idea-question-label">⚠️ Под вопросом</div>
+          <div><strong>Публичный трекер прогресса</strong> — создаёт обязательство, помогает прийти к результату.</div>
+        </div>
+        <div class="idea-item idea-question">
+          <div class="idea-question-label">⚠️ Под вопросом</div>
+          <div><strong>Сверка в середине курса</strong> — «как идёт применение?», куратор фиксирует промежуточные результаты → вклад в будущие кейсы.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 5 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-5">
+        <div class="stage-head">
+          <div class="stage-num s5">5</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 5</span>
+            <h3>Внедрение: от инсайта к действиям</h3>
+            <p class="stage-desc">Студент применяет инсайты из исследования — перестраивает продукт, онбординг, маркетинг, скрипты продаж и позиционирование.</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">Конкретные действия из кейсов</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>Перестройка онбординга</strong> — привести к aha-моменту как можно быстрее (Еремеев: x2 конверсия, Leadl: AI-онбординг)</li>
+                <li><strong>Пересборка маркетинга</strong> — коммуникация через задачи клиента, а не фичи (LegalTech: 93% конверсия)</li>
+                <li><strong>Создание нового продукта</strong> — с нуля на основе графа работ (LegalTech: платформа, Brolin: дизайн-агентство)</li>
+                <li><strong>Фильтрация фич</strong> — каждая идея через фильтр «попадает в задачу клиента?» (ЭКОПСИ, Bidzaar)</li>
+                <li><strong>Фокус на сегменте</strong> — отказ от «всё для всех», работа с A/B-клиентами (LegalTech)</li>
+                <li><strong>Снижение барьеров</strong> — «дай ссылку мужу» (Еремеев), «We are online» (Brolin)</li>
+                <li><strong>Активирующие знания в продукте</strong> — объяснить «зачем» до покупки (Forma+, Leadl)</li>
+                <li><strong>Возврат потерянных клиентов</strong> — переформулировка ценности (ЭКОПСИ: 30% возврат)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">Применённые механики AJTBD</div>
+            <div class="mech-list">
+              <span class="mech-tag">Коммуницировать через работы и ценность</span>
+              <span class="mech-tag">Сфокусировать продукт на сегменте</span>
+              <span class="mech-tag">Дать прожить aha-момент</span>
+              <span class="mech-tag">Загрузить активирующее знание</span>
+              <span class="mech-tag">Снизить барьеры и страхи</span>
+              <span class="mech-tag">Убить работу</span>
+              <span class="mech-tag">Выйти на высокоуровневую работу</span>
+              <span class="mech-tag">Выполнять больше работ одним решением</span>
+              <span class="mech-tag">Сместиться в привлекательный сегмент</span>
+              <span class="mech-tag">Социальное доказательство</span>
+            </div>
+            <div style="margin-top: 16px;">
+              <div class="card-block-label">Мысли и эмоции</div>
+              <div class="emo-row">
+                <span class="emo-badge emo-pos">💪 Уверенность</span>
+                <span class="emo-badge emo-pos">🎯 «Понятно, что делать»</span>
+                <span class="emo-badge emo-wow">🚀 Энергия</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">Контраст: до / после</div>
+            <div class="contrast-grid">
+              <div class="contrast-side contrast-before">
+                <div class="contrast-label">До</div>
+                Продукт для всех. Маркетинг через фичи. Фичи из головы. Бэклог хаотичный. Команда спорит. Клиент не покупает.
+              </div>
+              <div class="contrast-arrow">→</div>
+              <div class="contrast-side contrast-after">
+                <div class="contrast-label">После</div>
+                Фокусный сегмент. Коммуникация через задачи. Фильтрация фич. Приоритизация по данным. Команда не спорит — видит исследование.
+              </div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">«Мастерам нужна такая фича» — раньше разработчики отвечали: «С чего ты взял?» Сейчас аргументация чёткая: «Мы провели исследование, вот это хотят клиенты». Разработчики стали меньше сопротивляться и сами предлагают решения.</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Раньше мы делали то, что стреляет в 5% случаев. С Advanced JTBD — стреляет в 95% случаев.</div>
+            <span class="q-src">— Тимур Абдужалилов, CPO LegalTech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 5 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Кейс = часть выпускной работы</strong> — привязать к завершению обучения, структурировать момент сдачи.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-student">Для студентов</div>
+          <div><strong>Больший период доступа к материалам за кейс</strong> — студент делает кейс и получает расширенный доступ к материалам курса и обновлениям.</div>
+        </div>
+        <div class="idea-item idea-question">
+          <div class="idea-question-label">⚠️ Под вопросом</div>
+          <div><strong>Сверка в конце курса</strong> — «как идёт применение?», куратор фиксирует промежуточные результаты → вклад в кейсы.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ──── STAGE 6 ──── -->
+    <div class="stage-row">
+      <div class="stage" id="stage-6">
+        <div class="stage-head">
+          <div class="stage-num s6">6</div>
+          <div class="stage-head-text">
+            <span class="stage-tag">Этап 6</span>
+            <h3>Бизнес-результат и личная трансформация</h3>
+            <p class="stage-desc">Измеримый рост ключевых метрик и глубокая профессиональная трансформация студента.</p>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="card-block">
+            <div class="card-block-label">📊 Бизнес-результаты из кейсов</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>LegalTech:</strong> выручка x13 (600К → 8 млн ₽/мес), впервые за 6 лет — прибыль, 3% рынка, 93% конверсия</li>
+                <li><strong>Neginski:</strong> сделки на $500 000+, ROMI > 2000%, лучший запуск Meta в истории компании</li>
+                <li><strong>Leadl:</strong> x7,5 рост активаций (2% → 15%), +30% выручки</li>
+                <li><strong>ЭКОПСИ:</strong> x2 выручка за год, возврат 30% потерянных клиентов</li>
+                <li><strong>Еремеев:</strong> x2 конверсия в платящих, тысячи новых регистраций</li>
+                <li><strong>Forma+:</strong> x2,5 конверсия + рост среднего чека на 33%</li>
+                <li><strong>Kotlin:</strong> вошли в топ-3, удовлетворённость +20%</li>
+                <li><strong>PLEADA:</strong> +20% конверсия, 15 млн ₽/мес на падающем рынке</li>
+                <li><strong>Bidzaar:</strong> с нуля до 1,4 млрд ₽ оборота за 5 лет, NPS 56%</li>
+                <li><strong>Brolin:</strong> пивот → прибыльное агентство без вложений в трафик</li>
+              </ul>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="card-block-label">🧑‍💼 Личная трансформация</div>
+            <div class="card-block-content">
+              <ul>
+                <li><strong>От безнадёги к воодушевлению:</strong> «Всё под контролем, понятно, что делать» (Еремеев)</li>
+                <li><strong>Преодоление синдрома самозванца:</strong> «Без курса просто сгорела бы» (Kotlin)</li>
+                <li><strong>Уверенность в компетенциях:</strong> «Лучше понимаю, как работает мозг пользователя» (Forma+)</li>
+                <li><strong>Радость от работы:</strong> «Стал более радостным, знаю — то, что создаю, нужно клиенту» (ЭКОПСИ)</li>
+                <li><strong>Изменение скептиков:</strong> CEO LegalTech сам прошёл курс AJTBD после результатов</li>
+                <li><strong>Рост карьеры:</strong> перенос методологии на новые проекты</li>
+              </ul>
+            </div>
+            <div style="margin-top: 16px;">
+              <div class="card-block-label">Мысли и эмоции</div>
+              <div class="emo-row">
+                <span class="emo-badge emo-pos">🏆 Гордость</span>
+                <span class="emo-badge emo-pos">🌟 Уверенность</span>
+                <span class="emo-badge emo-pos">💎 «Знаю, что делаю правильно»</span>
+              </div>
+            </div>
+          </div>
+          <div class="card-block full-width">
+            <div class="card-block-label">Контраст: точка А → точка Б</div>
+            <div class="contrast-grid">
+              <div class="contrast-side contrast-before">
+                <div class="contrast-label">Точка А</div>
+                Безнадёга и тревога. Продукт без фокуса. Фичизм. Не понимаю аудиторию. Хаотичный бэклог. Команда спорит. Работаю «на чуйке».
+              </div>
+              <div class="contrast-arrow">→</div>
+              <div class="contrast-side contrast-after">
+                <div class="contrast-label">Точка Б</div>
+                Воодушевление и контроль. Фокусный сегмент. Фичи из задач клиентов. Системный подход. Команда не спорит. Метрики растут.
+              </div>
+            </div>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Я точно был воодушевлён и вдохновлён тем, что наконец-то всё сделаем нормально. Стало проще жить — меньше тревоги. Если бы мне дали это исследование, я бы за 2-3 недели запустил бизнес. Этих артефактов достаточно, чтобы просто пушкой выстрелить.</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Люди не идут делать интервью, потому что боятся увидеть, что зря потратили бюджет. Но если ты не хочешь свой пятилетний жизненный цикл потерять на бессмысленном — лучше узнай правду в начале.</div>
+            <span class="q-src">— Александр Еремеев, фаундер «Есть окошко»</span>
+          </div>
+          <div class="quote-card">
+            <div class="q-text">Методология дала мне инструменты не просто сделать продукт, а понять, что я делаю правильно.</div>
+            <span class="q-src">— Илья Измайлов, фаундер Forma+</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDEAS: Stage 6 -->
+      <div class="ideas-panel">
+        <div class="ideas-panel-head">
+          <div class="ideas-panel-icon">💡</div>
+          <div class="ideas-panel-title">Идеи для сбора кейсов</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-alumni">Выпускники</div>
+          <div><strong>Кейс месяца/квартала/года</strong> — победитель получает что-то ценное. Добавить номинации.</div>
+        </div>
+        <div class="idea-item">
+          <div class="idea-tag tag-alumni">Выпускники</div>
+          <div><strong>Встречи выпускников по потокам</strong> — формат «что изменилось за год». Групповая динамика вытаскивает истории, которые люди не считают кейсами.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /timeline-section -->
+
+  <!-- ═══════════ CASES ═══════════ -->
+  <div class="cases-section">
+    <div class="section-header" style="margin-bottom: 32px;">
+      <div class="section-icon">📋</div>
+      <div>
+        <div class="section-title">10 кейсов выпускников</div>
+        <div class="section-hint">На основе которых построена CJM</div>
+      </div>
+    </div>
+    <div class="cases-grid">
+
+      <div class="case-card">
+        <div class="case-company">LegalTech / Legal Resources</div>
+        <h3>Выручка x13: от 600К до 8 млн ₽/мес, впервые за 6 лет — прибыль</h3>
+        <div class="case-result">x13 выручка · 93% конверсия · 3% рынка</div>
+        <p>15-17 AJTBD-интервью помогли найти нишу среднеуровневых задач. Пересобрали маркетинг и создали новый продукт-платформу.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Neginski / Недвижимость</div>
+        <h3>Лендинг по AJTBD принёс сделки на $500K при ROMI 2000%</h3>
+        <div class="case-result">$500K+ сделки · ROMI 2000% · $5K бюджет</div>
+        <p>12-13 интервью перевернули понимание сегментов. Big Job — не инвестиции, а «припарковать капитал». Лучший результат в истории компании.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Leadl / SaaS-платформа</div>
+        <h3>Рост самостоятельных активаций в 7,5 раз за счёт AI-онбординга</h3>
+        <div class="case-result">x7,5 активации · +30% выручки</div>
+        <p>15 интервью помогли создать AI-онбординг, заменивший ручные пресейлы. Клиент за 5 минут видит реальные лиды.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">ЭКОПСИ / B2B-консалтинг</div>
+        <h3>Удвоение годовой выручки и возврат 30% потерянных клиентов</h3>
+        <div class="case-result">x2 выручка · 30% возврат клиентов</div>
+        <p>AJTBD показал: покупают не «аналитику», а уверенность перед руководством. Перестроили маркетинг и вернули потерянных клиентов.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">«Есть окошко» / CRM для бьюти</div>
+        <h3>x2 конверсия в платящих: онбординг через aha-моменты клиентов</h3>
+        <div class="case-result">x2 конверсия · 26 интервью</div>
+        <p>26 интервью показали: главная ценность — причастность и статус. Конверсия в платящих удвоилась.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Forma+ / AI-бот питания</div>
+        <h3>x2,5 конверсия + рост среднего чека на 33%</h3>
+        <div class="case-result">x2,5 конверсия · +33% средний чек</div>
+        <p>Аудитория 35+ (не 25+), задача — «похудеть». Фокус на сегменте и активирующие знания дали рост без снижения цены.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">JetBrains / Kotlin</div>
+        <h3>Kotlin Multiplatform вошёл в топ-3 кроссплатформенных технологий</h3>
+        <div class="case-result">Топ-3 рынка · +20% удовлетворённость</div>
+        <p>Сегментация по задачам вместо демографии. Клиентам нужно снижение ошибок, а не ускорение релизов.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">PLEADA / Недвижимость СПб</div>
+        <h3>AJTBD + AI: +20% конверсии на падающем рынке</h3>
+        <div class="case-result">+20% конверсия · 15 млн ₽/мес · 4 Big Jobs</div>
+        <p>15 000 звонков проанализированы AI на основе AJTBD. 185 микросегментов → 4 Big Jobs.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Bidzaar / ЭТП для торгов</div>
+        <h3>С нуля до 1,4 млрд ₽ оборота за 5 лет с AJTBD в ДНК</h3>
+        <div class="case-result">1,4 млрд ₽ оборот · NPS 56%</div>
+        <p>AJTBD с первого дня. Фокус на «осуществить закупку» вместо «опубликовать тендер». Оплата за результат.</p>
+      </div>
+
+      <div class="case-card">
+        <div class="case-company">Дрон-шоу агентство / США</div>
+        <h3>Пивот от маркетплейса к прибыльному агентству</h3>
+        <div class="case-result">Пивот · Прибыльная экономика</div>
+        <p>20+ интервью отсекли ложные гипотезы. Второе исследование нашло нишу в дизайне дрон-шоу.</p>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<div class="footer">
+  <span class="footer-url">AJTBD.RU</span>
+  <span class="footer-brand">zamesin</span>
+</div>
+
+</body>
+</html>
